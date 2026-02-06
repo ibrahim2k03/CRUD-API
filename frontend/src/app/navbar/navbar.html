@@ -3,5 +3,9 @@
     <ul class="nav-links">
         <li><a class="nav-link" href="/">Home</a></li>
         <li><a class="nav-link" href="/about">about</a></li>
+        <li style="margin-left: auto;">
+            <span [style.color]="backendStatus() === 'ok' ? 'green' : 'red'" style="font-size: 20px;">●</span>
+            <span style="margin-left: 4px; font-size: 12px;">{{ backendStatus() === 'ok' ? 'Backend OK' : 'Backend Down' }}</span>
+        </li>
     </ul>
 </div>

@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, signal, OnInit } from '@angular/core';
+import { ApiService } from '../services/api.service';
 
 @Component({
   selector: 'app-navbar',
@@ -6,6 +7,15 @@ import { Component } from '@angular/core';
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
 })
-export class Navbar {
+export class Navbar implements OnInit {
+  backendStatus = signal<'ok' | 'error'>('error');
 
+  constructor(private api: ApiService) {}
+
+  ngOnInit() {
+    this.api.getHello().subscribe({
+      next: () => this.backendStatus.set('ok'),
+      error: () => this.backendStatus.set('error')
+    });
+  }
 }
